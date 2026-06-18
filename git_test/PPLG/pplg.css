@@ -1,0 +1,139 @@
+:root{  
+    --hijau : #67c967;
+    --hijau-dark : #196319;
+    --bg : #f5f7f6;
+    --card : #ffffff;
+}
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background: var(--bg);
+}
+
+/* HEADER */
+.header{
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    touch-action: none;
+
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    backdrop-filter: blur(30px) brightness(98%);
+
+    padding:12px 22px;
+    height:60px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    z-index:10;
+}
+
+.header h3{
+    color:var(--hijau-dark);
+    font-size:20px;
+    font-weight:600;
+}
+
+/* NAV BUTTON */
+.header-r{
+    display:flex;
+    gap:10px;
+}
+
+.nav-button{
+    border-radius:20px;
+    padding:7px 14px;
+    border:2px solid var(--hijau);
+    background:white;
+    color:var(--hijau-dark);
+    cursor:pointer;
+
+    transition:all .2s ease;
+}
+
+.nav-button:hover{
+    background:var(--hijau);
+    color:white;
+    transform:translateY(-1px);
+}
+
+.nav-button:active{
+    scale:95%;
+    filter: brightness(80%);
+    transition:all .2s ease;
+}
+
+/* GARIS BAWAH HEADER */
+.garis{
+    position:absolute;
+    bottom:-3px;
+    left:0;
+    width:100%;
+    height:4px;
+    background:var(--hijau);
+}
+
+/* CONTAINER */
+.container{
+    margin: 16px;
+    margin-top:80px;
+    padding:16px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+    gap:16px;
+    position: relative;
+    overflow: hidden;
+
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,0.18);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,0.55),
+        inset 0 1px 0 rgba(255,255,255,0.2),
+        inset 0 -1px 0 rgba(255,255,255,0.08);
+}
+
+/* CARD */
+.card{
+    background:var(--card);
+    border-radius:14px;
+
+    padding:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    font-size:16px;
+    font-weight:500;
+
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+    transition:all .2s ease;
+}
+
+.card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* CHECKBOX AREA */
+.card-r{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.card input{
+    transform: scale(1.4);
+    accent-color: #a9caa9;
+    cursor: pointer;
+}

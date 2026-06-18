@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+    padding: 10px;
+    margin: 0;
+    background-color: rgb(3, 3, 28);
+    font-family: 'Times New Roman', Times, serif;
+    color: skyblue;
+    overflow: hidden;
+}
+h1 {
+    
+    text-transform: capitalize;
+    font-size: 50px;
+    text-align: center;
+    margin-top: 7%;
+    position: absolute;
+    margin-left: 33%;
+    z-index: 10;
+}
+.bumi {
+    width: 350px;
+    height: 350px;
+    border-radius: 170px;
+    background-color: blue;
+    position: absolute;
+    z-index: 9;
+    margin-left: 35.6%;
+    margin-top: 9%;
+    text-align: center;
+
+}
+.orbit {
+    width: 500px;
+    height: 500px;
+    border: solid snow;
+    position: absolute;
+    border-radius: 250px;
+    z-index: 8;
+    margin-left: 29.6%;
+    margin-top: 3%;
+    text-align: center;
+    animation: muter 6s linear infinite;
+}
+.tiang {
+    height: 100%;
+    width: 10px;
+    background-color: white;
+    position: absolute;
+    margin-left: 49%;
+    z-index: 8;
+    opacity: 0;
+}
+.bulan {
+    width: 80px;
+    height: 80px;
+    background-color: pink;
+    position: absolute;
+    border-radius: 40px;
+    z-index: 9;
+    margin-left: 3.5%;
+    margin-top: 8.5%;
+    text-align: center;
+}
+@keyframes muter {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+.shooting-stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* shooting star */
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(white, transparent);
+    opacity: 0.8;
+    transform: rotate(45deg);
+    animation: shoot 1s linear forwards;
+}
+
+/* animasi gerak */
+@keyframes shoot {
+    0% {
+        transform: translate(0, 0) rotate(45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-300px, 300px) rotate(45deg);
+        opacity: 0;
+    }
+}
+p a {
+    text-decoration: none;
+    text-transform: capitalize;
+    text-align: center;
+    position: absolute;
+    color: skyblue;
+    margin-left: 47%;
+    margin-top: 36%;
+    z-index: 10;
+}
+    </style>
+    <title>im sorry...</title>
+</head>
+<body>
+    <div class="bumi">
+        
+    </div>
+    <div class="orbit">
+    <div class="bulan">
+        
+    </div>
+    </div>
+    <h1>you are my world!</h1>
+    <div class="tiang"></div>
+    <div class="shooting-stars"></div>
+    <p><a href="mygirl2.html">click me</a></p>
+</body>
+<script>
+        const container = document.querySelector('.shooting-stars');
+
+function createShootingStar() {
+    const star = document.createElement('div');
+    star.classList.add('shooting-star');
+
+    // posisi random (biasanya dari atas)
+    star.style.top = Math.random() * 50 + '%';
+    star.style.left = Math.random() * 100 + '%';
+
+    container.appendChild(star);
+
+    // hapus setelah animasi selesai
+    setTimeout(() => {
+        star.remove();
+    }, 1000);
+}
+
+// munculin tiap beberapa detik
+setInterval(createShootingStar, 500);
+    </script>
+</html>
