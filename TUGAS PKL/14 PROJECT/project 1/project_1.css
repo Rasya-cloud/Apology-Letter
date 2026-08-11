@@ -1,0 +1,465 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #333;
+
+    background-image: url("https://cdn.phototourl.com/free/2026-08-02-ea1658f5-9b1b-4d40-bfd7-b935d0efe355.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+
+    /* Supaya footer selalu berada setelah content */
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    min-height: 70px;
+
+    background: #161B5C;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 40px;
+
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    flex-shrink: 0;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 30px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #21C4C6;
+}
+
+
+/* =========================
+   SVG
+========================= */
+
+nav svg {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.contain {
+    /*
+        Sebelumnya:
+        min-height: 100vh;
+
+        Sekarang menggunakan flex: 1
+        supaya footer tidak terdorong keluar
+        dan tidak meninggalkan background
+        di bawah footer.
+    */
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 120px 20px 60px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    width: 100%;
+    text-align: center;
+    color: white;
+
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.1;
+}
+
+.hero p {
+    margin-top: 10px;
+    font-size: clamp(16px, 2vw, 20px);
+}
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content {
+    width: min(900px, 100%);
+
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    border-radius: 15px;
+
+    backdrop-filter: blur(4px);
+
+    line-height: 1.8;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.content h2 {
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.content p {
+    font-size: clamp(14px, 1.5vw, 17px);
+}
+
+
+/* =========================
+   TRUST TEXT
+========================= */
+
+.trust {
+    text-align: center;
+    color: grey;
+
+    font-size: 13px;
+
+    margin-top: 20px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+
+    padding: 20px;
+
+    color: white;
+
+    background: #161B5C;
+
+    /*
+        Footer tidak boleh mengecil
+        ketika ruang content berubah.
+    */
+    flex-shrink: 0;
+}
+
+footer ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    margin-top: 10px;
+
+    list-style: none;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #21C4C6;
+}
+
+
+/* =========================
+   HIGHLIGHT
+========================= */
+
+.highlight,
+.highlight2,
+.highlight3 {
+    transition: 0.2s;
+}
+
+.highlight:hover {
+    color: red;
+}
+
+.highlight2:hover {
+    color: yellow;
+}
+
+.highlight3:hover {
+    color: lime;
+}
+
+
+/* ==================================================
+   TABLET
+================================================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 10px 25px;
+    }
+
+    nav ul {
+        gap: 20px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .contain {
+        padding: 110px 20px 50px;
+
+        gap: 25px;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 600px) {
+
+    nav {
+        min-height: 65px;
+
+        padding: 10px 15px;
+
+        gap: 15px;
+    }
+
+    nav svg {
+        width: 35px;
+        height: 35px;
+    }
+
+
+    /*
+        Navbar tetap satu baris.
+        Tidak menggunakan flex-wrap.
+
+        Jika menu terlalu panjang,
+        menu bisa digeser horizontal.
+    */
+
+    nav ul {
+        gap: 15px;
+
+        flex-shrink: 1;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+
+        white-space: nowrap;
+
+        scrollbar-width: none;
+    }
+
+    nav ul::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        font-size: 13px;
+
+        white-space: nowrap;
+    }
+
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .contain {
+        padding: 100px 15px 40px;
+
+        gap: 20px;
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .content {
+        width: 100%;
+
+        padding: 20px;
+
+        border-radius: 12px;
+    }
+
+    .content p {
+        font-size: 14px;
+
+        line-height: 1.7;
+    }
+
+
+    /* =========================
+       TRUST
+    ========================= */
+
+    .trust {
+        font-size: 12px;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        padding: 18px 10px;
+    }
+
+    footer ul {
+        gap: 15px;
+
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* ==================================================
+   SMALL MOBILE
+================================================== */
+
+@media (max-width: 400px) {
+
+    nav {
+        padding: 8px 10px;
+
+        gap: 10px;
+    }
+
+    nav svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+
+    /* =========================
+       MAIN
+    ========================= */
+
+    .contain {
+        padding-top: 105px;
+    }
+
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .content {
+        padding: 17px;
+    }
+
+    .content p {
+        font-size: 13px;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer ul {
+        gap: 12px;
+    }
+
+}
